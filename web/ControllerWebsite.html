@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Environment Controller Readings</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <h1>Environment Controller Readings</h1>
+        <div id="digitalclock"></div>
+        
+        <div class="all-content">
+
+
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/charts/1?bgcolor=%23FFCC99&color=%23d62020&days=3&dynamic=true&results=100&title=Soil&type=line&xaxis=Time&yaxis=Temperature"></iframe>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/widgets/1056643"></iframe>
+
+
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/charts/2?bgcolor=%23ffffff&color=%23d62020&days=3&dynamic=true&results=100&title=Air&type=line&xaxis=Time&yaxis=Temperature"></iframe>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/widgets/1056644"></iframe>
+
+
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/charts/3?bgcolor=%2399CCFF&color=%23d62020&days=3&dynamic=true&results=100&title=Air&type=line&xaxis=Time&yaxis=Humidity"></iframe>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/widgets/1056645"></iframe>
+
+
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/charts/4?bgcolor=%23FFFFCC&color=%23d62020&days=3&dynamic=true&results=100&title=Light&type=line&xaxis=Time&yaxis=Lux"></iframe>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/widgets/1056646"></iframe>
+
+
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/charts/5?bgcolor=%23FFCCCC&color=%23d62020&days=3&dynamic=true&results=100&title=Fan&type=step&xaxis=Time&yaxis=ON%2FOFF+Status"></iframe>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2859732/widgets/1056647"></iframe>
+
+
+        </div>
+
+        <script>
+            <!--
+            /*****************************************
+            * LCD Clock script- by Javascriptkit.com
+            * Featured on/available at http://www.dynamicdrive.com/
+            * This notice must stay intact for use
+            *****************************************/
+            var alternate=0
+            function show(){
+                var clockobj=document.getElementById? document.getElementById("digitalclock") : document.all.digitalclock
+                var Digital=new Date()
+                var hours=Digital.getHours()
+                var minutes=Digital.getMinutes()
+                var dn="AM"
+                if (hours==12) dn="PM"
+                if (hours>12){
+                    dn="PM"
+                    hours=hours-12
+                }
+                if (hours==0) hours=12
+                if (hours.toString().length==1)
+                    hours="0"+hours
+                if (minutes<=9)
+                    minutes="0"+minutes
+                if (alternate==0)
+                    clockobj.innerHTML=hours+"<font color='#6dd1ff'> : </font>"+minutes+" "+dn;
+                else
+                    clockobj.innerHTML=hours+"<font color='white'> : </font>"+minutes+" "+dn;
+                alternate=(alternate==0)? 1 : 0
+                setTimeout("show()",1000)
+            }
+            window.onload=show
+        </script>
+
+        <footer>
+            Joseph Obong B00165928 Environment Controller System circa 2025
+        </footer>
+    </body>
+</html>
