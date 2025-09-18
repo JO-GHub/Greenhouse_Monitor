@@ -1,4 +1,0 @@
-{
-    "appService.defaultWebAppToDeploy": "/subscriptions/519f2ae0-0fbf-4a7f-9de7-3767fa010f0a/resourceGroups/MIS-ERM/providers/Microsoft.Web/sites/Project-EnvironmentController",
-    "appService.deploySubpath": "."
-}
